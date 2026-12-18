@@ -1,2 +1,41 @@
-# daily-picks
-daily-picks
+# Daily India Picks
+
+A small GitHub Actions agent that creates five India-focused product search suggestions each day.
+
+## What it does
+
+- Uses Google's public India trending-search RSS as a discovery signal.
+- Maps relevant product trends to Amazon India and Flipkart search links.
+- Falls back to clearly labelled evergreen categories if the trend feed is unavailable or has too few product-related items.
+- Writes the edition to `docs/top5.txt`.
+- In publish mode, posts the edition to the configured Telegram channel.
+
+**Accuracy note:** This starter agent does not verify live prices, discounts, ratings, seller reputation, or stock. It labels results as search suggestions, not confirmed deals. Add approved affiliate IDs only after you have joined the relevant affiliate programmes and tested compliant links.
+
+## Setup
+
+In **Settings → Secrets and variables → Actions**, add:
+
+- `TELEGRAM_BOT_TOKEN`: a newly regenerated Telegram bot token (never commit it).
+- `TELEGRAM_PUBLIC_CHANNEL_ID`: `@dailyindiafinds`.
+- `TELEGRAM_CHAT_ID`: optional; not currently required by this workflow.
+
+Make the bot an administrator of the public channel with permission to post.
+
+## First run
+
+1. Enable GitHub Pages in **Settings → Pages**, deploying from branch `main`, folder `/docs`.
+2. Open **Actions → Anonymous Daily Picks Agent → Run workflow**.
+3. Keep `dry_run=true` for the first run. It generates the file and skips Telegram.
+4. Inspect the Actions log and `docs/top5.txt`.
+5. Only after checking the output, run manually with `dry_run=false` to publish.
+
+Scheduled runs are configured for 09:00 India Standard Time. The schedule defaults to dry-run mode; change the workflow deliberately if you later want automatic Telegram publishing.
+
+## Local test
+
+```bash
+DRY_RUN=true python agent.py
+```
+
+No secrets are needed for a dry run.
