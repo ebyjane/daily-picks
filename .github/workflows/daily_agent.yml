@@ -1,0 +1,57 @@
+name: Anonymous Daily Picks Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = generate only; false = publish to GitHub Pages and Telegram"
+        required: true
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+  schedule:
+    - cron: "30 3 * * *" # 09:00 IST daily
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-picks
+  cancel-in-progress: false
+
+jobs:
+  daily-picks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'true' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_PUBLIC_CHANNEL_ID: ${{ secrets.TELEGRAM_PUBLIC_CHANNEL_ID }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate daily picks
+        run: python agent.py
+
+      - name: Publish generated page
+        if: env.DRY_RUN == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/top5.txt
+          if git diff --cached --quiet; then
+            echo "No content changes to commit."
+          else
+            git commit -m "Publish daily India picks"
+            git push
+          fi
