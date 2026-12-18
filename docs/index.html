@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily India Picks</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 760px; margin: 0 auto; padding: 24px; font-family: system-ui, sans-serif; line-height: 1.55; }
+    h1 { margin-bottom: 8px; }
+    #status { color: #666; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(127,127,127,.12); border-radius: 10px; padding: 18px; }
+  </style>
+</head>
+<body>
+  <h1>Daily India Picks</h1>
+  <p id="status">Loading today's picks…</p>
+  <pre id="picks" hidden></pre>
+  <script>
+    fetch('./top5.txt', { cache: 'no-store' })
+      .then(response => {
+        if (!response.ok) throw new Error('Picks unavailable');
+        return response.text();
+      })
+      .then(text => {
+        document.querySelector('#status').hidden = true;
+        const picks = document.querySelector('#picks');
+        picks.textContent = text;
+        picks.hidden = false;
+      })
+      .catch(() => {
+        document.querySelector('#status').textContent = 'Unable to load today’s picks.';
+      });
+  </script>
+</body>
+</html>
