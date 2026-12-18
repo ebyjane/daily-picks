@@ -43,6 +43,15 @@ jobs:
       - name: Generate daily picks
         run: python agent.py
 
+      - name: Save dry-run output for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-picks-output
+          path: docs/top5.txt
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Publish generated page
         if: env.DRY_RUN == 'false'
         run: |
