@@ -18,10 +18,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / "docs" / "top5.txt"
+DOCS_DIR = ROOT / "docs"
+OUTPUT = DOCS_DIR / "top5.txt"
+HTML_OUTPUT = DOCS_DIR / "index.html"
 RSS_URL = "https://trends.google.com/trending/rss?geo=IN"
-AMAZON_SEARCH = "https://www.amazon.in/s?k={query}"
 FLIPKART_SEARCH = "https://www.flipkart.com/search?q={query}"
+TELEGRAM_CHANNEL_URL = "https://t.me/dailyindiafinds"
 
 # Product-intent terms help exclude celebrity/news-only trends.
 PRODUCT_TERMS = {
@@ -123,8 +125,21 @@ def build_picks() -> list[tuple[str, str, str]]:
     return picks
 
 
+def amazon_search_url(query: str) -> str:
+    params = {"k": query}
+    tag = os.environ.get("AMAZON_TAG", "").strip()
+    if tag:
+        params["tag"] = tag
+    return "https://www.amazon.in/s?" + urllib.parse.urlencode(params)
+
+
 def render(picks: list[tuple[str, str, str]]) -> str:
     date = datetime.now(timezone.utc).astimezone().strftime("%d %b %Y")
+    affiliate_disclosure = (
+        "Amazon links may earn commission from qualifying purchases."
+        if os.environ.get("AMAZON_TAG", "").strip()
+        else ""
+    )
     lines = [
         f"DAILY INDIA PICKS — {date}",
         "",
@@ -134,20 +149,103 @@ def render(picks: list[tuple[str, str, str]]) -> str:
         "",
     ]
     for index, (title, query, source) in enumerate(picks, 1):
-        encoded = urllib.parse.quote_plus(query)
         lines.extend([
             f"{index}. {title}",
-            f"   Amazon India: {AMAZON_SEARCH.format(query=encoded)}",
-            f"   Flipkart: {FLIPKART_SEARCH.format(query=encoded)}",
+            f"   Amazon India: {amazon_search_url(query)}",
+            f"   Flipkart: {FLIPKART_SEARCH.format(query=urllib.parse.quote_plus(query))}",
             f"   Discovery: {source}",
             "",
         ])
     lines.extend([
-        "More picks: https://github.com/ebyjane/daily-picks",
+        f"More picks: {TELEGRAM_CHANNEL_URL}",
         "",
         "Disclosure: These are search suggestions, not verified deals or endorsements.",
     ])
+    if affiliate_disclosure:
+        lines.extend(["", affiliate_disclosure])
     return "\n".join(lines) + "\n"
+
+
+def render_html(picks: list[tuple[str, str, str]]) -> str:
+    date = datetime.now(timezone.utc).astimezone().strftime("%d %b %Y")
+    cards = []
+    for index, (title, query, source) in enumerate(picks, 1):
+        safe_title = html.escape(title)
+        safe_source = html.escape(source)
+        amazon_url = html.escape(amazon_search_url(query), quote=True)
+        flipkart_url = html.escape(
+            FLIPKART_SEARCH.format(query=urllib.parse.quote_plus(query)),
+            quote=True,
+        )
+        cards.append(
+            f"""      <article class="pick">
+        <p class="number">PICK {index:02d}</p>
+        <h2>{safe_title}</h2>
+        <p class="source">Discovered via {safe_source}</p>
+        <div class="links">
+          <a href="{amazon_url}" rel="sponsored noopener noreferrer">Shop Amazon India</a>
+          <a href="{flipkart_url}" rel="noopener noreferrer">Search Flipkart</a>
+        </div>
+      </article>"""
+        )
+
+    affiliate_disclosure = ""
+    if os.environ.get("AMAZON_TAG", "").strip():
+        affiliate_disclosure = (
+            '<p class="disclosure">Amazon links may earn commission from qualifying purchases.</p>'
+        )
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Five India-focused product searches, updated daily.">
+  <title>Daily India Picks — {html.escape(date)}</title>
+  <style>
+    :root {{ color-scheme: light; --ink: #18212f; --muted: #657185; --accent: #c45027; --paper: #fffaf3; --card: #ffffff; }}
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }}
+    main {{ width: min(100% - 32px, 760px); margin: 0 auto; padding: 48px 0; }}
+    header {{ margin-bottom: 28px; }}
+    .eyebrow, .number {{ color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .12em; }}
+    h1 {{ margin: 4px 0; font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.05; }}
+    .date, .intro, .source {{ color: var(--muted); }}
+    .intro {{ max-width: 62ch; }}
+    .notice {{ border-left: 4px solid var(--accent); padding: 10px 14px; background: #f7ecdf; border-radius: 0 8px 8px 0; }}
+    .picks {{ display: grid; gap: 14px; margin: 24px 0; }}
+    .pick {{ padding: 20px; background: var(--card); border: 1px solid #eee3d7; border-radius: 14px; box-shadow: 0 4px 18px #3b29100a; }}
+    .pick h2 {{ margin: 2px 0; font-size: 1.25rem; }}
+    .number, .source {{ margin: 0; }}
+    .links {{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }}
+    a {{ color: #8e3518; font-weight: 650; }}
+    .links a {{ display: inline-block; padding: 9px 13px; border: 1px solid #ead3c2; border-radius: 8px; text-decoration: none; }}
+    .links a:hover {{ background: #fff2e5; }}
+    .disclosure, footer {{ color: var(--muted); font-size: .9rem; }}
+    footer {{ margin-top: 32px; border-top: 1px solid #eadfd3; padding-top: 18px; }}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">A DAILY INDIA EDITION</p>
+      <h1>Daily India Picks</h1>
+      <p class="date">{html.escape(date)}</p>
+      <p class="intro">Five product searches selected from India trend signals and evergreen categories. Compare current listings before buying.</p>
+      <p class="notice">Prices, ratings, stock and discounts are not verified. Check seller, warranty, delivery and recent reviews.</p>
+    </header>
+    <section class="picks" aria-label="Today's product searches">
+{chr(10).join(cards)}
+    </section>
+    {affiliate_disclosure}
+    <footer>
+      <p>These are search suggestions, not verified deals or endorsements.</p>
+      <p><a href="{TELEGRAM_CHANNEL_URL}">More picks on Telegram</a> · <a href="./top5.txt">Plain-text edition</a></p>
+    </footer>
+  </main>
+</body>
+</html>
+"""
 
 
 def send_telegram(message: str) -> None:
@@ -172,8 +270,10 @@ def main() -> int:
     dry_run = os.environ.get("DRY_RUN", "true").lower() in {"1", "true", "yes"}
     picks = build_picks()
     content = render(picks)
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    html_content = render_html(picks)
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(content, encoding="utf-8")
+    HTML_OUTPUT.write_text(html_content, encoding="utf-8")
     print(content)
     if dry_run:
         print("DRY_RUN=true: Telegram publishing skipped.")
