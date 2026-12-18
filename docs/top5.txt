@@ -5,30 +5,32 @@ Prices, ratings, stock and discounts are NOT verified by this edition.
 Compare seller, warranty, delivery and recent reviews before buying.
 
 1. Budget smartphones
-   Amazon India: https://www.amazon.in/s?k=smartphone+under+15000
+   Amazon India: https://www.amazon.in/s?k=smartphone+under+15000&tag=globalclassif-21
    Flipkart: https://www.flipkart.com/search?q=smartphone+under+15000
    Discovery: Evergreen category fallback
 
 2. Wireless earbuds
-   Amazon India: https://www.amazon.in/s?k=wireless+earbuds
+   Amazon India: https://www.amazon.in/s?k=wireless+earbuds&tag=globalclassif-21
    Flipkart: https://www.flipkart.com/search?q=wireless+earbuds
    Discovery: Evergreen category fallback
 
 3. Smartwatches
-   Amazon India: https://www.amazon.in/s?k=smartwatch
+   Amazon India: https://www.amazon.in/s?k=smartwatch&tag=globalclassif-21
    Flipkart: https://www.flipkart.com/search?q=smartwatch
    Discovery: Evergreen category fallback
 
 4. Home appliances
-   Amazon India: https://www.amazon.in/s?k=energy+efficient+home+appliances
+   Amazon India: https://www.amazon.in/s?k=energy+efficient+home+appliances&tag=globalclassif-21
    Flipkart: https://www.flipkart.com/search?q=energy+efficient+home+appliances
    Discovery: Evergreen category fallback
 
 5. Laptop accessories
-   Amazon India: https://www.amazon.in/s?k=laptop+accessories
+   Amazon India: https://www.amazon.in/s?k=laptop+accessories&tag=globalclassif-21
    Flipkart: https://www.flipkart.com/search?q=laptop+accessories
    Discovery: Evergreen category fallback
 
-More picks: https://github.com/ebyjane/daily-picks
+More picks: https://t.me/dailyindiafinds
 
 Disclosure: These are search suggestions, not verified deals or endorsements.
+
+Amazon links may earn commission from qualifying purchases.

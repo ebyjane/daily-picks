@@ -3,34 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daily India Picks</title>
+  <meta name="description" content="Five India-focused product searches, updated daily.">
+  <title>Daily India Picks — 18 Dec 2026</title>
   <style>
-    :root { color-scheme: light dark; }
-    body { max-width: 760px; margin: 0 auto; padding: 24px; font-family: system-ui, sans-serif; line-height: 1.55; }
-    h1 { margin-bottom: 8px; }
-    #status { color: #666; }
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(127,127,127,.12); border-radius: 10px; padding: 18px; }
+    :root { color-scheme: light; --ink: #18212f; --muted: #657185; --accent: #c45027; --paper: #fffaf3; --card: #ffffff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+    main { width: min(100% - 32px, 760px); margin: 0 auto; padding: 48px 0; }
+    header { margin-bottom: 28px; }
+    .eyebrow, .number { color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .12em; }
+    h1 { margin: 4px 0; font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.05; }
+    .date, .intro, .source { color: var(--muted); }
+    .intro { max-width: 62ch; }
+    .notice { border-left: 4px solid var(--accent); padding: 10px 14px; background: #f7ecdf; border-radius: 0 8px 8px 0; }
+    .picks { display: grid; gap: 14px; margin: 24px 0; }
+    .pick { padding: 20px; background: var(--card); border: 1px solid #eee3d7; border-radius: 14px; box-shadow: 0 4px 18px #3b29100a; }
+    .pick h2 { margin: 2px 0; font-size: 1.25rem; }
+    .number, .source { margin: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    a { color: #8e3518; font-weight: 650; }
+    .links a { display: inline-block; padding: 9px 13px; border: 1px solid #ead3c2; border-radius: 8px; text-decoration: none; }
+    .links a:hover { background: #fff2e5; }
+    .disclosure, footer { color: var(--muted); font-size: .9rem; }
+    footer { margin-top: 32px; border-top: 1px solid #eadfd3; padding-top: 18px; }
   </style>
 </head>
 <body>
-  <h1>Daily India Picks</h1>
-  <p id="status">Loading today's picks…</p>
-  <pre id="picks" hidden></pre>
-  <script>
-    fetch('./top5.txt', { cache: 'no-store' })
-      .then(response => {
-        if (!response.ok) throw new Error('Picks unavailable');
-        return response.text();
-      })
-      .then(text => {
-        document.querySelector('#status').hidden = true;
-        const picks = document.querySelector('#picks');
-        picks.textContent = text;
-        picks.hidden = false;
-      })
-      .catch(() => {
-        document.querySelector('#status').textContent = 'Unable to load today’s picks.';
-      });
-  </script>
+  <main>
+    <header>
+      <p class="eyebrow">A DAILY INDIA EDITION</p>
+      <h1>Daily India Picks</h1>
+      <p class="date">18 Dec 2026</p>
+      <p class="intro">Five product searches selected from India trend signals and evergreen categories. Compare current listings before buying.</p>
+      <p class="notice">Prices, ratings, stock and discounts are not verified. Check seller, warranty, delivery and recent reviews.</p>
+    </header>
+    <section class="picks" aria-label="Today's product searches">
+      <article class="pick">
+        <p class="number">PICK 01</p>
+        <h2>Budget smartphones</h2>
+        <p class="source">Discovered via Evergreen category fallback</p>
+        <div class="links">
+          <a href="https://www.amazon.in/s?k=smartphone+under+15000&amp;tag=globalclassif-21" rel="sponsored noopener noreferrer">Shop Amazon India</a>
+          <a href="https://www.flipkart.com/search?q=smartphone+under+15000" rel="noopener noreferrer">Search Flipkart</a>
+        </div>
+      </article>
+      <article class="pick">
+        <p class="number">PICK 02</p>
+        <h2>Wireless earbuds</h2>
+        <p class="source">Discovered via Evergreen category fallback</p>
+        <div class="links">
+          <a href="https://www.amazon.in/s?k=wireless+earbuds&amp;tag=globalclassif-21" rel="sponsored noopener noreferrer">Shop Amazon India</a>
+          <a href="https://www.flipkart.com/search?q=wireless+earbuds" rel="noopener noreferrer">Search Flipkart</a>
+        </div>
+      </article>
+      <article class="pick">
+        <p class="number">PICK 03</p>
+        <h2>Smartwatches</h2>
+        <p class="source">Discovered via Evergreen category fallback</p>
+        <div class="links">
+          <a href="https://www.amazon.in/s?k=smartwatch&amp;tag=globalclassif-21" rel="sponsored noopener noreferrer">Shop Amazon India</a>
+          <a href="https://www.flipkart.com/search?q=smartwatch" rel="noopener noreferrer">Search Flipkart</a>
+        </div>
+      </article>
+      <article class="pick">
+        <p class="number">PICK 04</p>
+        <h2>Home appliances</h2>
+        <p class="source">Discovered via Evergreen category fallback</p>
+        <div class="links">
+          <a href="https://www.amazon.in/s?k=energy+efficient+home+appliances&amp;tag=globalclassif-21" rel="sponsored noopener noreferrer">Shop Amazon India</a>
+          <a href="https://www.flipkart.com/search?q=energy+efficient+home+appliances" rel="noopener noreferrer">Search Flipkart</a>
+        </div>
+      </article>
+      <article class="pick">
+        <p class="number">PICK 05</p>
+        <h2>Laptop accessories</h2>
+        <p class="source">Discovered via Evergreen category fallback</p>
+        <div class="links">
+          <a href="https://www.amazon.in/s?k=laptop+accessories&amp;tag=globalclassif-21" rel="sponsored noopener noreferrer">Shop Amazon India</a>
+          <a href="https://www.flipkart.com/search?q=laptop+accessories" rel="noopener noreferrer">Search Flipkart</a>
+        </div>
+      </article>
+    </section>
+    <p class="disclosure">Amazon links may earn commission from qualifying purchases.</p>
+    <footer>
+      <p>These are search suggestions, not verified deals or endorsements.</p>
+      <p><a href="https://t.me/dailyindiafinds">More picks on Telegram</a> · <a href="./top5.txt">Plain-text edition</a></p>
+    </footer>
+  </main>
 </body>
 </html>
