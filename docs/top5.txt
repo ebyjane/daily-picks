@@ -1,32 +1,47 @@
 DAILY INDIA PICKS — 21 Dec 2026
 
-Five product searches selected from India trend signals and evergreen categories.
+Ten product searches selected from India trend signals and evergreen categories.
 Prices, ratings, stock and discounts are NOT verified by this edition.
 Compare seller, warranty, delivery and recent reviews before buying.
 
 1. Budget smartphones
    Amazon India: https://www.amazon.in/s?k=smartphone+under+15000&tag=globalclassif-21
-   Flipkart: https://www.flipkart.com/search?q=smartphone+under+15000
    Discovery: Evergreen category fallback
 
 2. Wireless earbuds
    Amazon India: https://www.amazon.in/s?k=wireless+earbuds&tag=globalclassif-21
-   Flipkart: https://www.flipkart.com/search?q=wireless+earbuds
    Discovery: Evergreen category fallback
 
 3. Smartwatches
    Amazon India: https://www.amazon.in/s?k=smartwatch&tag=globalclassif-21
-   Flipkart: https://www.flipkart.com/search?q=smartwatch
    Discovery: Evergreen category fallback
 
 4. Home appliances
    Amazon India: https://www.amazon.in/s?k=energy+efficient+home+appliances&tag=globalclassif-21
-   Flipkart: https://www.flipkart.com/search?q=energy+efficient+home+appliances
    Discovery: Evergreen category fallback
 
 5. Laptop accessories
    Amazon India: https://www.amazon.in/s?k=laptop+accessories&tag=globalclassif-21
-   Flipkart: https://www.flipkart.com/search?q=laptop+accessories
+   Discovery: Evergreen category fallback
+
+6. Bluetooth speakers
+   Amazon India: https://www.amazon.in/s?k=bluetooth+speaker&tag=globalclassif-21
+   Discovery: Evergreen category fallback
+
+7. Power banks
+   Amazon India: https://www.amazon.in/s?k=fast+charging+power+bank&tag=globalclassif-21
+   Discovery: Evergreen category fallback
+
+8. Air fryers
+   Amazon India: https://www.amazon.in/s?k=air+fryer&tag=globalclassif-21
+   Discovery: Evergreen category fallback
+
+9. Running shoes
+   Amazon India: https://www.amazon.in/s?k=running+shoes&tag=globalclassif-21
+   Discovery: Evergreen category fallback
+
+10. Gaming accessories
+   Amazon India: https://www.amazon.in/s?k=gaming+accessories&tag=globalclassif-21
    Discovery: Evergreen category fallback
 
 More picks: https://t.me/dailyindiafinds
