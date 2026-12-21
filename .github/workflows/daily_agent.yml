@@ -4,9 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "true = generate only; false = publish to GitHub Pages and Telegram"
+        description: "true = generate only; false = publish fresh page to GitHub Pages"
         required: true
-        default: "true"
+        default: "false"
+        type: choice
+        options:
+          - "true"
+          - "false"
+      publish_telegram:
+        description: "true = also post to Telegram (requires bot admin/secrets and owner approval)"
+        required: true
+        default: "false"
         type: choice
         options:
           - "true"
@@ -26,7 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'true' }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+      PUBLISH_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_telegram || 'false' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_PUBLIC_CHANNEL_ID: ${{ secrets.TELEGRAM_PUBLIC_CHANNEL_ID }}
       AMAZON_TAG: ${{ vars.AMAZON_TAG || 'globalclassif-21' }}
