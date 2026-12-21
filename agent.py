@@ -266,8 +266,13 @@ def send_telegram(message: str) -> None:
         raise RuntimeError("Telegram API did not confirm message delivery")
 
 
+def env_flag(name: str, default: str = "false") -> bool:
+    return os.environ.get(name, default).lower() in {"1", "true", "yes"}
+
+
 def main() -> int:
-    dry_run = os.environ.get("DRY_RUN", "true").lower() in {"1", "true", "yes"}
+    dry_run = env_flag("DRY_RUN", "true")
+    publish_telegram = env_flag("PUBLISH_TELEGRAM", "false")
     picks = build_picks()
     content = render(picks)
     html_content = render_html(picks)
@@ -275,8 +280,8 @@ def main() -> int:
     OUTPUT.write_text(content, encoding="utf-8")
     HTML_OUTPUT.write_text(html_content, encoding="utf-8")
     print(content)
-    if dry_run:
-        print("DRY_RUN=true: Telegram publishing skipped.")
+    if dry_run or not publish_telegram:
+        print("Telegram publishing skipped; generated page is ready to publish.")
         return 0
     send_telegram(content)
     print("Telegram publish confirmed.")

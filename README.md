@@ -28,11 +28,11 @@ The workflow uses the Amazon Associates tag `globalclassif-21` by default. To ov
 
 1. Enable GitHub Pages in **Settings → Pages**, deploying from branch `main`, folder `/docs`.
 2. Open **Actions → Anonymous Daily Picks Agent → Run workflow**.
-3. Keep `dry_run=true` for the first run. It generates both files and skips Telegram.
+3. Use `dry_run=true` only for a test generation. Scheduled runs use `dry_run=false` to publish the page and keep Telegram off.
 4. Inspect the Actions log, `docs/top5.txt`, and `docs/index.html`.
-5. Only after checking the output, run manually with `dry_run=false` to publish.
+5. Run manually with `dry_run=false` and `publish_telegram=false` to publish only the page.
 
-Scheduled runs are configured for 09:00 India Standard Time. The schedule defaults to dry-run mode; change the workflow deliberately if you later want automatic Telegram publishing.
+Scheduled runs are configured for 09:00 India Standard Time and publish the fresh page to GitHub Pages automatically. Telegram posting stays off unless a manual workflow run sets `publish_telegram=true` after owner approval and bot setup.
 
 ## Local test
 
