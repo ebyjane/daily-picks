@@ -229,7 +229,7 @@ def render_html(picks: list[tuple[str, str, str]]) -> str:
       <p class="eyebrow">A DAILY INDIA EDITION</p>
       <h1>Daily India Picks</h1>
       <p class="date">{html.escape(date)}</p>
-      <p class="intro">Five product searches selected from India trend signals and evergreen categories. Compare current listings before buying.</p>
+      <p class="intro">Ten product searches selected from India trend signals and evergreen categories. Compare current listings before buying.</p>
       <p class="notice">Prices, ratings, stock and discounts are not verified. Check seller, warranty, delivery and recent reviews.</p>
     </header>
     <section class="picks" aria-label="Today's product searches">
