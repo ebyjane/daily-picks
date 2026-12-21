@@ -22,7 +22,6 @@ DOCS_DIR = ROOT / "docs"
 OUTPUT = DOCS_DIR / "top5.txt"
 HTML_OUTPUT = DOCS_DIR / "index.html"
 RSS_URL = "https://trends.google.com/trending/rss?geo=IN"
-FLIPKART_SEARCH = "https://www.flipkart.com/search?q={query}"
 TELEGRAM_CHANNEL_URL = "https://t.me/dailyindiafinds"
 
 # Product-intent terms help exclude celebrity/news-only trends.
@@ -60,6 +59,11 @@ FALLBACK = [
     ("Smartwatches", "smartwatch"),
     ("Home appliances", "energy efficient home appliances"),
     ("Laptop accessories", "laptop accessories"),
+    ("Bluetooth speakers", "bluetooth speaker"),
+    ("Power banks", "fast charging power bank"),
+    ("Air fryers", "air fryer"),
+    ("Running shoes", "running shoes"),
+    ("Gaming accessories", "gaming accessories"),
 ]
 
 
@@ -110,17 +114,17 @@ def build_picks() -> list[tuple[str, str, str]]:
             continue
         seen.add(key)
         picks.append((title, query, "Google Trends India"))
-        if len(picks) == 5:
+        if len(picks) == 10:
             break
 
-    if len(picks) < 5:
+    if len(picks) < 10:
         for title, query in FALLBACK:
             key = query.lower()
             if key in seen:
                 continue
             seen.add(key)
             picks.append((title, query, "Evergreen category fallback"))
-            if len(picks) == 5:
+            if len(picks) == 10:
                 break
     return picks
 
@@ -143,7 +147,7 @@ def render(picks: list[tuple[str, str, str]]) -> str:
     lines = [
         f"DAILY INDIA PICKS — {date}",
         "",
-        "Five product searches selected from India trend signals and evergreen categories.",
+        "Ten product searches selected from India trend signals and evergreen categories.",
         "Prices, ratings, stock and discounts are NOT verified by this edition.",
         "Compare seller, warranty, delivery and recent reviews before buying.",
         "",
@@ -152,7 +156,6 @@ def render(picks: list[tuple[str, str, str]]) -> str:
         lines.extend([
             f"{index}. {title}",
             f"   Amazon India: {amazon_search_url(query)}",
-            f"   Flipkart: {FLIPKART_SEARCH.format(query=urllib.parse.quote_plus(query))}",
             f"   Discovery: {source}",
             "",
         ])
@@ -173,10 +176,6 @@ def render_html(picks: list[tuple[str, str, str]]) -> str:
         safe_title = html.escape(title)
         safe_source = html.escape(source)
         amazon_url = html.escape(amazon_search_url(query), quote=True)
-        flipkart_url = html.escape(
-            FLIPKART_SEARCH.format(query=urllib.parse.quote_plus(query)),
-            quote=True,
-        )
         cards.append(
             f"""      <article class="pick">
         <p class="number">PICK {index:02d}</p>
@@ -184,7 +183,6 @@ def render_html(picks: list[tuple[str, str, str]]) -> str:
         <p class="source">Discovered via {safe_source}</p>
         <div class="links">
           <a href="{amazon_url}" rel="sponsored noopener noreferrer">Shop Amazon India</a>
-          <a href="{flipkart_url}" rel="noopener noreferrer">Search Flipkart</a>
         </div>
       </article>"""
         )
@@ -200,7 +198,7 @@ def render_html(picks: list[tuple[str, str, str]]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Five India-focused product searches, updated daily.">
+  <meta name="description" content="Ten India-focused product searches, updated daily.">
   <title>Daily India Picks — {html.escape(date)}</title>
   <style>
     :root {{ color-scheme: light; --ink: #18212f; --muted: #657185; --accent: #c45027; --paper: #fffaf3; --card: #ffffff; }}

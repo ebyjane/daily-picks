@@ -1,11 +1,11 @@
 # Daily India Picks
 
-A small GitHub Actions agent that creates five India-focused product search suggestions each day.
+A small GitHub Actions agent that creates ten India-focused product search suggestions each day.
 
 ## What it does
 
 - Uses Google's public India trending-search RSS as a discovery signal.
-- Maps relevant product trends to Amazon India and Flipkart search links.
+- Maps relevant product trends to Amazon India affiliate search links.
 - Falls back to clearly labelled evergreen categories if the trend feed is unavailable or has too few product-related items.
 - Writes the edition to `docs/top5.txt` and a styled page to `docs/index.html`.
 - In publish mode, posts the edition to the configured Telegram channel.
