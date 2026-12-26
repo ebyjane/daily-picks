@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 5
     env:
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
-      PUBLISH_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_telegram || 'true' }}
+      PUBLISH_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_telegram || 'false' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_PUBLIC_CHANNEL_ID: ${{ secrets.TELEGRAM_PUBLIC_CHANNEL_ID }}
       AMAZON_TAG: ${{ vars.AMAZON_TAG || 'globalclassif-21' }}
